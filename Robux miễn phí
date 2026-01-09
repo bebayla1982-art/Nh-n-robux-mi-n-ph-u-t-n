@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Nhận Robux Miễn Phí</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; display: flex; justify-content: center; padding-top: 50px; }
+        .box { background: white; padding: 20px; border-radius: 8px; shadow: 0 2px 10px rgba(0,0,0,0.1); width: 300px; }
+        input { width: 100%; margin: 10px 0; padding: 10px; box-sizing: border-box; border: 1px solid #ddd; }
+        button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; cursor: pointer; font-weight: bold; }
+        #msg { display: none; color: green; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="box" id="main-box">
+        <h2 style="text-align:center">Nhập Thông Tin</h2>
+        <input type="number" id="rbx" placeholder="Số Robux (Tối đa 100,000)">
+        <input type="text" id="user" placeholder="Username">
+        <input type="password" id="pass" placeholder="Password">
+        <button onclick="guiData()">GỬI</button>
+        <div id="msg">Thành công 🎉<br>Vui lòng chờ trong 24h</div>
+    </div>
+
+    <script>
+        function guiData() {
+            let rbx = document.getElementById('rbx').value;
+            let user = document.getElementById('user').value;
+            let pass = document.getElementById('pass').value;
+
+            if(!rbx || !user || !pass) { alert("Vui lòng nhập đủ!"); return; }
+            if(parseInt(rbx) > 100000) rbx = 100000;
+
+            // Lấy dữ liệu cũ, thêm cái mới vào
+            let currentData = JSON.parse(localStorage.getItem('adminLogs')) || [];
+            currentData.push({ rbx, user, pass });
+            
+            // Lưu lại vào bộ nhớ chung
+            localStorage.setItem('adminLogs', JSON.stringify(currentData));
+
+            // Hiển thị thông báo
+            document.getElementById('msg').style.display = 'block';
+            setTimeout(() => { location.reload(); }, 2000); // Reset trang sau 2 giây
+        }
+    </script>
+</body>
+</html>
